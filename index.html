@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascendente — Consultoría estratégica y ecosistemas digitales</title>
+<meta name="description" content="Planes de trabajo, estrategias, procesos y asesoría a directivos para empresas y profesionales independientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2330d8; --deep:#141a8f; --ice:#c9d6ff; --ink:#0d1030; --paper:#f3f4f9; --sun:#ffd23f;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;font-size:1.0625rem;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.03em}
+
+/* NAV */
+nav{position:absolute;inset:0 0 auto;z-index:5;padding:1.4rem 0;color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.04em;text-decoration:none;display:flex;gap:.5rem;align-items:center}
+.logo i{width:.8rem;height:.8rem;border-radius:50%;background:var(--sun);display:block}
+nav ul{display:flex;gap:2rem;list-style:none;font-weight:500;font-size:.95rem}
+nav ul a{text-decoration:none;opacity:.85}
+nav ul a:hover{opacity:1}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);font-weight:600;padding:.95rem 1.7rem;border-radius:99px;text-decoration:none;border:0;font:600 1rem var(--body);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* HERO */
+.hero{position:relative;background:var(--blue);color:#fff;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:9rem 0 4.5rem}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;pointer-events:none}
+.hero a,.hero button{pointer-events:auto}
+.hero h1{font-size:clamp(3rem,9.2vw,8.4rem);font-weight:800;max-width:12ch}
+.hero-foot{display:flex;flex-wrap:wrap;gap:2rem 3rem;align-items:center;justify-content:space-between;margin-top:2.5rem}
+.hero p{max-width:34rem;font-size:1.2rem;color:var(--ice)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero h1,.hero-foot{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-foot{animation-delay:.25s}
+
+/* SECTIONS */
+section{padding:clamp(4.5rem,10vw,8rem) 0}
+.lead{font-size:clamp(1.9rem,4.4vw,3.6rem);font-weight:700;max-width:22ch}
+.lead-sub{max-width:38rem;margin-top:1.5rem;color:#454a75}
+
+/* SERVICES */
+.svc{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2rem,6vw,6rem);margin-top:4rem}
+.tabs{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.tab{background:none;border:0;border-bottom:2px solid var(--ink);text-align:left;padding:1.3rem 0;font:700 clamp(1.3rem,2.4vw,1.9rem) var(--display);letter-spacing:-.02em;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;opacity:.45;transition:opacity .2s,padding .25s}
+.tab::after{content:'+';font-weight:500}
+.tab[aria-selected=true]{opacity:1;padding-left:1rem;background:var(--sun)}
+.tab[aria-selected=true]::after{content:'–';padding-right:1rem}
+.panel{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(1.8rem,4vw,3.2rem);align-self:start;position:sticky;top:2rem;min-height:22rem}
+.panel h3{font-size:clamp(1.8rem,3vw,2.6rem);color:var(--sun)}
+.panel p{margin:1.1rem 0 1.6rem;color:#d5dbff}
+.panel ul{list-style:none;display:grid;gap:.7rem}
+.panel li{padding-left:1.7rem;position:relative}
+.panel li::before{content:'';position:absolute;left:0;top:.7em;width:.9rem;height:2px;background:var(--sun)}
+.panel[data-swap]{animation:swap .35s ease}
+@keyframes swap{from{opacity:.2;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.svc{grid-template-columns:1fr}.panel{position:static}}
+
+/* METHOD */
+.method{background:var(--ice)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4rem;position:relative}
+.steps::before{content:'';position:absolute;left:0;right:0;top:1.05rem;height:3px;background:var(--ink)}
+.step{padding:0 1.5rem 0 0;position:relative}
+.step b{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--ink);color:var(--sun);font:700 1rem var(--display);position:relative}
+.step h3{font-size:1.6rem;margin:1.4rem 0 .5rem}
+.step p{font-size:1rem;color:#262b5c}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:2.2rem}.steps::before{left:1.05rem;right:auto;top:0;bottom:0;width:3px;height:auto}.step{padding-left:3.5rem}.step b{position:absolute;left:0}.step h3{margin-top:0}}
+
+/* AUDIENCE */
+.aud{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3.5rem}
+.card{background:#fff;border:2px solid var(--ink);border-radius:28px;padding:clamp(1.8rem,3.5vw,2.8rem)}
+.card.alt{background:var(--sun)}
+.card h3{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:.9rem}
+.card ul{list-style:none;margin-top:1.4rem;display:grid;gap:.5rem;font-weight:600}
+.card li::before{content:'↗ ';color:var(--blue)}
+@media(max-width:860px){.aud{grid-template-columns:1fr}}
+
+/* ABOUT */
+.about{background:var(--ink);color:#fff}
+.ab{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.about .lead{color:var(--sun);font-size:clamp(2.6rem,6vw,5rem)}
+.role{margin:1.2rem 0 2rem;font-size:1.2rem;color:var(--ice);max-width:26rem}
+.bio{font-size:1.2rem;color:#e6eaff;max-width:38rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2rem;margin-top:2.5rem}
+.facts div{border-top:2px solid var(--sun);padding-top:.8rem}
+.facts dt{font:700 1.15rem var(--display);color:var(--sun);letter-spacing:-.01em}
+.facts dd{margin-top:.3rem;color:var(--ice);font-size:1rem}
+@media(max-width:860px){.ab{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+/* CONTACT */
+.contact{background:var(--blue);color:#fff;text-align:left}
+.contact h2{font-size:clamp(2.6rem,7vw,6rem);font-weight:800;max-width:14ch}
+.contact p{margin:1.4rem 0 2rem;color:var(--ice);font-size:1.2rem}
+.mail{display:inline-block;font:800 clamp(1.5rem,4.5vw,3.2rem) var(--display);letter-spacing:-.03em;color:var(--ink);background:var(--sun);padding:.7rem 1.6rem;border-radius:99px;text-decoration:none;word-break:break-all;transition:transform .2s}
+.mail:hover{transform:translateY(-3px)}
+footer{background:var(--deep);color:var(--ice);padding:2rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <nav><div class="wrap">
+    <a class="logo" href="#"><i></i>Ascendente</a>
+    <ul><li><a href="#servicios">Servicios</a></li><li><a href="#para-quien">Para quién</a></li><li><a href="#metodo">Método</a></li><li><a href="#sobre-mi">Sobre mí</a></li></ul>
+    <a class="btn" href="mailto:taniamacin@gmail.com?subject=Consultor%C3%ADa%20Ascendente">Escríbeme</a>
+  </div></nav>
+  <div class="wrap">
+    <h1>Tu siguiente nivel, con un plan.</h1>
+    <div class="hero-foot">
+      <p>Consultoría estratégica y ecosistemas digitales para empresas y profesionales independientes. Entiendo dónde estás, defino hacia dónde ir y te acompaño a llegar.</p>
+      <a class="btn" href="#contacto">Hablemos de tu proyecto</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="servicios"><div class="wrap">
+  <h2 class="lead">Cuatro formas de avanzar con claridad.</h2>
+  <p class="lead-sub">Se contratan por separado o como un solo programa. Elige un servicio para ver qué incluye.</p>
+  <div class="svc">
+    <div class="tabs" role="tablist" aria-label="Servicios"></div>
+    <article class="panel" id="panel" role="tabpanel" aria-live="polite"></article>
+  </div>
+</div></section>
+
+<section class="method" id="metodo"><div class="wrap">
+  <h2 class="lead">Un método que va de entender a transformar.</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Diagnosticar</h3><p>Mapeamos procesos, personas, datos y tecnología para ver la organización completa.</p></div>
+    <div class="step"><b>2</b><h3>Detectar</h3><p>Priorizamos las oportunidades por impacto, esfuerzo y velocidad de retorno.</p></div>
+    <div class="step"><b>3</b><h3>Diseñar</h3><p>Definimos la estrategia, el modelo operativo y la hoja de ruta con tu equipo directivo.</p></div>
+    <div class="step"><b>4</b><h3>Transformar</h3><p>Implementamos contigo, medimos resultados y dejamos capacidades instaladas.</p></div>
+  </div>
+</div></section>
+
+<section id="para-quien"><div class="wrap">
+  <h2 class="lead">Para organizaciones y para quienes trabajan por su cuenta.</h2>
+  <div class="aud">
+    <div class="card"><h3>Empresas</h3><p>Direcciones, equipos y negocios en crecimiento que necesitan ordenar prioridades, mejorar procesos y tomar decisiones con respaldo.</p><ul><li>Planes y estrategias corporativas</li><li>Transformación de procesos</li><li>Asesoría a directivos</li></ul></div>
+    <div class="card alt"><h3>Independientes</h3><p>Profesionales, freelancers y emprendedores que quieren dejar de improvisar y construir su proyecto con rumbo.</p><ul><li>Plan de trabajo personal o de negocio</li><li>Estrategia para crecer y cobrar mejor</li><li>Procesos simples para ahorrar tiempo</li></ul></div>
+  </div>
+</div></section>
+
+<section class="about" id="sobre-mi"><div class="wrap ab">
+  <div>
+    <h2 class="lead">Tania Macín</h2>
+    <p class="role">Ejecutiva de marketing con experiencia internacional en México y Estados Unidos.</p>
+    <a class="btn li" href="https://www.linkedin.com/in/tania-macin/" target="_blank" rel="noopener">Ver trayectoria en LinkedIn</a>
+  </div>
+  <div>
+    <p class="bio">Me enfoco en crear estrategias de alto impacto que generan interacción y crecimiento medible. He dirigido campañas B2B y B2C para marcas reconocidas, instituciones de salud y universidades. Trabajo con datos y con el retorno de inversión como brújula: convierto la información en estrategias que fortalecen el desempeño de una marca.</p>
+    <dl class="facts">
+      <div><dt>Formación</dt><dd>Maestría en la UCLA, con especialidad en marketing digital</dd></div>
+      <div><dt>Sectores</dt><dd>Marcas, salud y universidades, en B2B y B2C</dd></div>
+      <div><dt>Idiomas</dt><dd>Español e inglés, para equipos globales</dd></div>
+      <div><dt>Ubicación</dt><dd>Ciudad de México, antes en Los Ángeles</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="contact" id="contacto"><div class="wrap">
+  <h2>Empecemos con una conversación.</h2>
+  <p>Cuéntame qué quieres lograr y te propongo un primer paso.</p>
+  <a class="mail" href="mailto:taniamacin@gmail.com?subject=Consultor%C3%ADa%20Ascendente">taniamacin@gmail.com</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="y"></span> Ascendente. Consultoría estratégica y ecosistemas digitales.</span><span><a href="mailto:taniamacin@gmail.com">taniamacin@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/tania-macin/" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+
+<script>
+/* Servicios */
+const S=[
+ {t:'Planes de trabajo',d:'Convierto tus metas en un plan concreto: qué hacer, quién lo hace, en qué orden y para cuándo.',l:['Objetivos y prioridades claros','Calendario con responsables y entregables','Indicadores para medir el avance']},
+ {t:'Estrategias',d:'Diagnóstico, detección de oportunidades y una estrategia que puedas ejecutar, ya sea para una empresa o para tu actividad independiente.',l:['Diagnóstico de la situación actual','Oportunidades priorizadas por impacto','Estrategia y hoja de ruta a tu medida']},
+ {t:'Procesos',d:'Reviso cómo trabajas hoy y rediseño los procesos para ganar tiempo, reducir errores y apoyarte en herramientas digitales.',l:['Mapa de procesos actuales','Rediseño y simplificación','Automatización y ecosistema digital']},
+ {t:'Asesoramiento a directivos',d:'Acompañamiento cercano para quien toma decisiones difíciles: dirección general, socios y líderes de equipo.',l:['Sesiones de consejo estratégico','Preparación de decisiones y comités','Seguimiento de resultados']}
+];
+const tabs=document.querySelector('.tabs'),panel=document.getElementById('panel');
+function show(i){
+  tabs.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+  const s=S[i];
+  panel.innerHTML=`<h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  panel.removeAttribute('data-swap');void panel.offsetWidth;panel.setAttribute('data-swap','');
+}
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=s.t;b.onclick=()=>show(i);tabs.appendChild(b)});
+show(0);
+
+document.getElementById('y').textContent=new Date().getFullYear();
+
+/* Ecosistema vivo: red de nodos que reacciona al cursor */
+(()=>{
+  const c=document.getElementById('net'),x=c.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let W,H,N=[],m={x:-999,y:-999},dpr=Math.min(devicePixelRatio||1,2);
+  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(110,W*H/11000));
+    N=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.5+Math.random()*2.5,hub:Math.random()<.12}));}
+  addEventListener('resize',size);size();
+  c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+  c.parentElement.addEventListener('pointerleave',()=>{m.x=m.y=-999});
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(const p of N){
+      if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);if(d<180){p.x+=dx*.012;p.y+=dy*.012}}
+    }
+    for(let i=0;i<N.length;i++){
+      const a=N[i];
+      for(let j=i+1;j<N.length;j++){
+        const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<135){x.strokeStyle=`rgba(201,214,255,${(1-d/135)*.5})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+      }
+      const dm=Math.hypot(a.x-m.x,a.y-m.y);
+      if(dm<200){x.strokeStyle=`rgba(255,210,63,${(1-dm/200)*.9})`;x.lineWidth=1.4;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke()}
+    }
+    for(const p of N){x.fillStyle=p.hub?'#ffd23f':'#c9d6ff';x.beginPath();x.arc(p.x,p.y,p.hub?p.r+2.5:p.r,0,7);x.fill()}
+    if(!still)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
